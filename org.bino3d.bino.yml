@@ -17,6 +17,12 @@ finish-args:
   - --socket=pulseaudio
   # Play video files, but only read access required
   - --filesystem=host:ro
+  # OpenVR / SteamVR
+  - --device=shm
+  - --filesystem=xdg-config/openvr:ro
+  - --filesystem=~/.steam:ro
+  - --filesystem=~/.local/share/Steam:ro
+  - --filesystem=~/.local/share/Steam/logs:rw
 cleanup:
   - '/include'
   - '/lib/*.a'
@@ -44,8 +50,8 @@ modules:
       - -DVRPN_BUILD_PYTHON_HANDCODED_3X=OFF
     sources:
       - type: archive
-        url: https://github.com/vrpn/vrpn/archive/refs/tags/v07.36.tar.gz
-        sha256: bed00ae060fc7c0cfdaa2fa01f6f2db4976d431971e8824b710eb63cfbba0df7
+        url: https://github.com/vrpn/vrpn/archive/refs/tags/v07.40.tar.gz
+        sha256: 1c53e5365ea108d414e52784fc59b71afc828a92aa43e053000b42e21c153a2d
   - name: qvr
     buildsystem: cmake-ninja
     subdir: libqvr
@@ -53,13 +59,13 @@ modules:
       - -DCMAKE_BUILD_TYPE=Release
     sources:
       - type: archive
-        url: https://marlam.de/qvr/releases/qvr-4.1.0.tar.gz
-        sha256: e6f83f89da8dccdc7dfedf726d2ee742336668549599a74574df928b162b1d53
+        url: https://marlam.de/qvr/releases/qvr-4.1.1.tar.gz
+        sha256: e33b499ccf329561b7f9e591dbfb6c50e80e314ae6a09313559616a178ed06cb
   - name: bino
     buildsystem: cmake-ninja
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
     sources:
       - type: archive
-        url: https://bino3d.org/releases/bino-2.8.tar.gz
-        sha256: 464c2ca8746d9339ed99f5499f10013efe5c45503cb8338f3371e8f3a633416f
+        url: https://bino3d.org/releases/bino-2.9.tar.gz
+        sha256: 751dcedd609501c19a9e4dd4485aa39c9302551eb737c80f1beb843ffc7f45ab
